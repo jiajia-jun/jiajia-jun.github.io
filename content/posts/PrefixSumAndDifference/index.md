@@ -1,10 +1,10 @@
 +++
 title = "前缀和与差分"
-date = 2026-10-17T23:28:17+08:00
+date = 2026-10-18T02:28:17+08:00
 categories = ["算法"]
 tags = ["前缀和","差分"]
 description = "一维二维前缀和与差分"
-draft = true
+draft = false
 +++
 
 ---
