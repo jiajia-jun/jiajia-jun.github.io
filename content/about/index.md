@@ -19,4 +19,4 @@ description = "本站和作者"
 
 ## 联系
 
-- GitHub：[jiajia-jun](https://github.com/jiajia-jun)
+{{< contact >}}

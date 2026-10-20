@@ -877,6 +877,52 @@ mark {
 .post-body a { text-decoration: underline; }
 .post-body a:hover { color: var(--link-hover); }
 
+/* ---- 关于页 · 联系方式胶囊 ----
+   选择器都带 .post-body 前缀：上面对 .post-body ul / a 的默认样式
+   特异性更高，不靠前缀压过去的话，列表缩进和下划线会漏进来。
+   胶囊沿用导航、主题切换按钮那套 .15s 的变色节奏，不做位移；
+   prefers-reduced-motion 已由第 13 节统一兜底。 */
+
+.post-body .contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-body .contact-links li { margin: 0; }
+
+.post-body .contact-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-full);
+  color: var(--fg-muted);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-snug);
+  text-decoration: none;
+  transition: color .15s ease, border-color .15s ease, background .15s ease;
+}
+
+.post-body .contact-links a:hover {
+  color: var(--link);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.post-body .contact-links svg {
+  flex: none;
+  width: 1.125rem;   /* 18px，和 14px 文字同一视觉重量 */
+  height: 1.125rem;
+}
+
+/* 邮箱是地址，用等宽字体；别名里的 l/1、O/0 不容易看混 */
+.post-body .contact-links .contact-email { font-family: var(--font-mono); }
+
 /* 行内代码 */
 .post-body code {
   font-family: var(--font-mono);
