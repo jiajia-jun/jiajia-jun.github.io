@@ -23,5 +23,17 @@
   // 相邻两个「核心代码」照样会报，规则本身并没有被关掉
   "MD024": {
     "siblings_only": true
+  },
+
+  // 放行少数几个内联 HTML 标签
+  //
+  // 「关于」页需要居中排版和等宽字体，用 <p align="center">、<samp>、
+  // <em>、<br/> 拼出来最省事；Markdown 原生语法做不到对齐，硬凑反而
+  // 更乱。markdownlint 默认把正文里的任何 HTML 都当成 MD033 报错
+  //
+  // allowed_elements 只放行这几个标签，换成 <div>、<table> 之类照样会报，
+  // 规则本身并没有被关掉
+  "MD033": {
+    "allowed_elements": ["p", "samp", "em", "br"]
   }
 }
