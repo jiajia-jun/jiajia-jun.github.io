@@ -463,18 +463,32 @@ mark {
   color: var(--fg-muted);
 }
 
-.area-more {
-  font-size: var(--fs-sm);
-  color: var(--link);
-  text-decoration: none;
-  white-space: nowrap;
-}
-.area-more:hover { text-decoration: underline; }
-
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
   gap: var(--sp-4);
+}
+
+/* 网格末尾的「查看全部」幽灵卡片。
+   没有 .card 类，所以不参与 tilt.js 的 3D 倾斜。
+   它和文章卡片一样是 grid item，桌面/平板默认 stretch，
+   与同排卡片等高；手机单列时高度由内容决定，自然收缩成横条。 */
+.card-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-4);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r-md);
+  font-size: var(--fs-sm);
+  color: var(--link);
+  text-decoration: none;
+  transition: border-color .2s ease, color .2s ease, background-color .2s ease;
+}
+.card-more:hover {
+  border-color: var(--accent);
+  color: var(--link-hover);
+  background: var(--accent-soft);
 }
 
 

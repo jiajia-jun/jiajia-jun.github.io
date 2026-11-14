@@ -129,8 +129,9 @@ enableGitInfo = false
   github = "https://github.com/jiajia-jun"
   email  = "sheckhall@163.com"
 
-  # 首页每个分类分区展示几篇文章，超出部分靠「查看全部 →」
-  homePostsPerCategory = 4
+  # 首页每个分类分区最多展示几篇文章。
+  # 网格末尾还有第 6 格「查看全部」卡片，所以这里填 5 正好两整行。
+  homePostsPerCategory = 5
 
   # ---- 评论（giscus）--------------------------------------------------------
   # 评论存在**本仓库的 GitHub Discussions** 里，页面上的评论框是 giscus

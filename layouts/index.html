@@ -1,7 +1,7 @@
 {{ define "main" }}
   {{ partial "identity.html" . }}
 
-  {{- $per := site.Params.homePostsPerCategory | default 4 }}
+  {{- $per := site.Params.homePostsPerCategory | default 5 }}
 
   {{- /* 把 categories 收集成可排序的切片
          排序依据是各 term 页面 _index.md 里的 weight，
@@ -37,13 +37,19 @@
         <h2 class="area-title">{{ .term }}</h2>
         {{- with .desc }}<p class="area-desc">{{ . }}</p>{{ end }}
       </div>
-      {{- with .page }}
-      <a class="area-more" href="{{ .RelPermalink }}">查看全部 <span aria-hidden="true">→</span></a>
-      {{- end }}
     </header>
     <div class="card-grid">
       {{- range first $per .pages.Pages.ByDate.Reverse }}
       {{ partial "card.html" . }}
+      {{- end }}
+      {{- /* 第 6 格：查看全部分类。做成虚线幽灵卡片，和文章卡片区分开；
+             手机上单列时没有同排卡片可拉伸，自然收缩成一条紧凑横条 */ -}}
+      {{- $area := . }}
+      {{- with .page }}
+      <a class="card-more" href="{{ .RelPermalink }}"
+         aria-label="查看全部{{ $area.term }}文章">
+        查看全部 <span aria-hidden="true">→</span>
+      </a>
       {{- end }}
     </div>
   </section>
