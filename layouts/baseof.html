@@ -15,8 +15,18 @@
   </main>
   {{ partial "footer.html" . }}
 
+  {{- /* mermaid 只在正文里真有图时才加。
+         mermaid.min.js 3.5 MB（gzip 后约 1 MB），每个页面都挂一份太亏。
+         判断依据是 render-codeblock.html 生成的 <div class="mermaid">。
+         必须排在下面那个打包脚本前面：两者都是 defer，
+         浏览器按文档顺序执行，mermaid.min.js 得先到位 */ -}}
+  {{- if and .IsPage (in .Content `class="mermaid"`) }}
+  <script src="{{ "js/mermaid-11.17.2.min.js" | relURL }}" defer></script>
+  {{- end }}
+
   {{- $js := slice (resources.Get "js/theme.js") (resources.Get "js/tilt.js")
                        (resources.Get "js/comments.js") (resources.Get "js/copy.js")
+                       (resources.Get "js/mermaid.js")
         | resources.Concat "js/main.js" | minify | fingerprint }}
   <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
 </body>

@@ -1,0 +1,26 @@
+{{- /* ------------------------------------------------------------------
+       代码块渲染钩子
+
+       Hugo 的 Chroma 不认识 mermaid，会把 ```mermaid 当成未知语言，
+       输出 <code class="language-fallback"> —— 语言名直接丢了。
+       这样前端 JS 就分不清它是 mermaid 还是别的未知语言，
+       所以只能在渲染阶段就把 mermaid 挑出来，换成 <div class="mermaid">。
+
+       注意 div 里必须让模板自动转义 .Inner：
+       mermaid 的源码里会出现 > & 引号，原样插进 HTML 会被当标签解析。
+       模板引擎对 string 会自动转义，mermaid 读 textContent 时再自动还原。
+
+       其余代码块原样交给 transform.Highlight。
+       它会自动套用 hugo.toml 里 [markup.highlight] 的配置（noClasses、
+       guessSyntax…），输出和不装这个钩子时逐字节一致 —— 已用 diff 验证。
+
+       那个 printf "%s\n" 不是凑数：钩子里的 .Inner 已经去掉了结尾换行，
+       而默认渲染器保留它。不补回去的话，全站每个代码块的 <pre> 底部
+       都会少一个空行，观感上和以前不一样。
+   ------------------------------------------------------------------ */ -}}
+
+{{- if eq .Type "mermaid" -}}
+<div class="mermaid">{{ .Inner }}</div>
+{{- else -}}
+{{- transform.Highlight (printf "%s\n" .Inner) .Type .Options -}}
+{{- end -}}

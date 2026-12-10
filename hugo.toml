@@ -84,6 +84,17 @@ enableGitInfo = false
       # 需要破折号或省略号时，直接打 — 和 … 就行。
       typographer = false
 
+      # 数学公式。passthrough 把 \(…\) \[…\] $…$ $$…$$ 原样递给渲染钩子
+      # layouts/_markup/render-passthrough.html，再由 Hugo 内置的
+      # transform.ToMath 在构建时转成 MathML。
+      # 好处是页面里不用引 KaTeX 的 JS/CSS/字体：零请求，暗色模式也自动跟随。
+      [markup.goldmark.extensions.passthrough]
+        enable = true
+
+        [markup.goldmark.extensions.passthrough.delimiters]
+          block  = [['$$', '$$'], ['\[', '\]']]
+          inline = [['$', '$'], ['\(', '\)']]
+
   [markup.highlight]
     # 用 CSS 类而非内联样式，配色才能在 assets/css/main.css 里统一控制
     noClasses   = false

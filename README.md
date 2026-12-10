@@ -53,6 +53,24 @@ content/posts/my-new-post/
 
 这样图片路径和文章绑定，以后改文章网址图片也不会断
 
+流程图、结构图这类能画出来的图，直接用 mermaid 围栏，不用截图：
+
+````markdown
+```mermaid
+flowchart LR
+A[CPU] --> B[读取指令]
+```
+````
+
+位域图（TCP 首部这种）用 `packet-beta`，每行写 `起始位-结束位: "名称"`。
+
+站点已经接好了 mermaid：`layouts/_markup/render-codeblock.html` 负责把围栏换成
+`<div class="mermaid">`，`assets/js/mermaid.js` 负责画图、以及在明暗主题切换时重画。
+`mermaid.min.js` 自托管在 `static/js/`（国内不走 CDN），**只有正文里真的画了图的页面才加载**。
+
+升级 mermaid 版本时，把新文件放进 `static/js/`，再改 `layouts/baseof.html` 里那条
+`<script src=...>` 的路径和文件名
+
 ### 跳转
 
 系列文章之间互链用 Hugo 的 `relref`，参数填目标文章的**文件夹名**：
@@ -160,13 +178,14 @@ git push
 │   ├── baseof.html            所有页面的外壳
 │   ├── index.html             首页（身份区 + 按分类分区）
 │   ├── posts/single.html      文章页（带日期/分类/标签/导航）
+│   ├── _markup/render-codeblock.html  代码块渲染（mermaid 在这里被挑出来）
 │   ├── _default/              列表页、归档页、独立页（关于）等
 │   └── partials/              页头、页脚、卡片、评论、分页等零件
 ├── assets/                    需要被加工的资源
 │   ├── avatar.jpg             首页头像（换头像就覆盖这个文件）
 │   ├── css/main.css           样式（会被压缩 + 加指纹）
-│   └── js/                    主题切换、卡片倾斜、评论主题同步、代码复制
-├── static/                    原样搬到网站根目录的文件（图标就在这里）
+│   └── js/                    主题切换、卡片倾斜、评论主题同步、代码复制、mermaid 渲染
+├── static/                    原样搬到网站根目录的文件（图标、mermaid.min.js）
 └── .github/workflows/hugo.yml 自动部署
 ```
 
